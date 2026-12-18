@@ -3,7 +3,7 @@
 - **Nom et prénom** : Marivola Judith Marie
 - **Numéro d'étudiant** : ETU004647
 - **Rôle dans le binôme** : B
-- **Dépôt** : <lien du dépôt public>
+- **Dépôt** : https://github.com/Noumjess/cantine-s3-rakotonirina-marovola.git
 - **Binôme** : Rakotonirina Jessica (ETU004703)
 
 ## Journal de tâches
