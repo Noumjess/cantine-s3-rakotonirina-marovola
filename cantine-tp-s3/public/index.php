@@ -33,7 +33,7 @@ Flight::route('POST /reserver' , function(){
     $pdo = Database::connexion();
     
     // appeler la fonction pour la verification 
-    $erreur = valide::verifierR1($client);
+    $erreur = valide::verifierR1($client , $couverts);
 
     // redirection 
     if ($erreur !== null) {
