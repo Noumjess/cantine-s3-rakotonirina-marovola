@@ -35,8 +35,9 @@ Flight::route('POST /reserver' , function(){
     
     // appeler la fonction pour la verification 
     $erreur = valide::verifierR1($client , $couverts , $menu , $menutable) 
-                ??valide::verifierR2($date_debut, $date_fin);
-
+                ??valide::verifierR2($date_debut, $date_fin)
+                ??valide::verifierR3($date_jour , $date_fin)
+                ??valide::verifierR4($pdo, $date_debut, $date_fin, (int) $couverts);
     // redirection 
     if ($erreur !== null) {
         Flight::render('accueil', [
@@ -61,5 +62,55 @@ Flight::route('POST /reserver' , function(){
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
+Flight::route('POST /annuler/@id', function (string $id) {
+    $pdo = Database::connexion();
+    $dateJour = trim((string) Flight::request()->data->date_jour); // vérifiez le nom du champ
+
+    $requete = $pdo->prepare('SELECT id, montant, date_debut, statut FROM reservations WHERE id = :id');
+    $requete->execute([':id' => $id]);
+    $reservation = $requete->fetch(PDO::FETCH_ASSOC);
+
+    $erreur = null;
+    $pourcentage = null;
+    if ($reservation === false) {
+        $erreur = 'R8 : cette réservation n’existe pas.';
+    } elseif ($reservation['statut'] === 'annulee') {
+        $erreur = 'R8 : cette réservation est déjà annulée.';
+    } else {
+        $pourcentage = pourcentageRemboursement(ecartEnJours($dateJour, $reservation['date_debut']));
+        if ($pourcentage === null) {
+            $erreur = 'R8 : cette réservation a déjà commencé.';
+        }
+    }
+
+    if ($erreur !== null) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => $erreur,
+            'type' => 'erreur',
+            'saisie' => [],
+            'dateJour' => $dateJour,
+        ]);
+        return;
+    }
+
+    $remboursement = intdiv((int) $reservation['montant'] * $pourcentage, 100);
+    $maj = $pdo->prepare(
+        "UPDATE reservations SET statut = 'annulee', date_annulation = :jour, remboursement = :remb WHERE id = :id"
+    );
+    $maj->execute([':jour' => $dateJour, ':remb' => $remboursement, ':id' => $id]);
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => 'Annulation acceptée, remboursement de ' . $remboursement . ' Ar.',
+        'type' => 'succes',
+        'saisie' => [],
+        'dateJour' => $dateJour,
+    ]);
+});
+
+
 
 Flight::start();

@@ -43,10 +43,55 @@ final class valide
         if ($nbJours > 5) {
             return "R2 : la durée ne peut pas dépasser 5 jours.";
         }
-        else{
-            return "accepte";
+        //else{
+        //    return "accepte";
+        //}
+
+        return null;
+    }
+
+    public static function verifierR3(string $dateJour, string $dateDebut): ?string
+    {
+        $jour  = \DateTimeImmutable::createFromFormat('!Y-m-d', $dateJour);
+        $debut = new \DateTimeImmutable($dateDebut); // déjà validée par R2
+
+        if ($jour === false || $jour->format('Y-m-d') !== $dateJour) {
+            return "R3 : la date du jour est invalide (format AAAA-MM-JJ).";
+        }
+
+        // %r donne le signe : négatif si le début est avant la date du jour
+        $ecart = (int) $jour->diff($debut)->format('%r%a');
+
+        if ($ecart < 2) {
+            return "R3 : la réservation doit commencer au moins 2 jours après la date du jour.";
         }
 
         return null;
     }
+    public static function verifierR4(\PDO $pdo, string $dateDebut, string $dateFin, int $couverts): ?string
+{
+    $stmt = $pdo->prepare(
+        "SELECT COALESCE(SUM(couverts), 0)
+         FROM reservations
+         WHERE statut = 'confirmee'
+           AND date_debut <= :jour
+           AND date_fin >= :jour"
+    );
+
+    $debut = new \DateTimeImmutable($dateDebut); // déjà validée par R2
+    $fin   = new \DateTimeImmutable($dateFin);
+
+    // Un seul jour en dépassement suffit pour refuser toute la demande
+    for ($jour = $debut; $jour <= $fin; $jour = $jour->modify('+1 day')) {
+        $texte = $jour->format('Y-m-d');
+        $stmt->execute([':jour' => $texte]);
+        $dejaReserves = (int) $stmt->fetchColumn();
+
+        if ($dejaReserves + $couverts > 120) {
+            return "R4 : plus assez de places le $texte ($dejaReserves déjà réservés, 120 au maximum par jour).";
+        }
+    }
+
+    return null;
+}
 }

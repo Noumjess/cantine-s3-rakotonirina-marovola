@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
+| RAKOTONIRINA Jessica | | ETU 4703 | NoumJess |
 | Étudiant B | | ETU | |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/Noumjess/cantine-s3-rakotonirina-marovola.git
 
 ---
 
@@ -88,9 +88,11 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur (type="number", type="date", min, max) ne sont pas fiables côté serveur.
+2. Cette règle est appliquée dans la requête SQL de valide::verifierR4, avec la condition statut = 'confirmee'
+3. On vérifie les règles dans un ordre fixe (R1, R2, R3, R4) parce que les règles suivantes ont besoin que les précédentes soient correctes. Par exemple, R3 et R4 calculent avec des dates et des couverts : si on n'a pas vérifié avant que ce sont de vraies dates et un vrai nombre, le calcul serait faux. L'ordre fixe permet aussi d'afficher un seul message à la fois, toujours le même pour une même saisie, ce qui facilite les tests.
+
+Exemple : client « Rakoto », menu classique, couverts « 60 », début le « 2026-03-03 », date du jour 2026-03-02. Cette saisie viole R1 (60 couverts, le maximum est 50) et R3 (début demain, il faut au moins 2 jours). Le site affiche « R1 : ... » car R1 est vérifiée avant R3. R3 n'apparaît qu'après avoir corrigé les couverts.
 
 ### Niveau 2
 
