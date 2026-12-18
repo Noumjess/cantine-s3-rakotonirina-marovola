@@ -16,6 +16,9 @@ final class valide
         else if (!in_array($menu , $menutable , true)) {
             return "refuse- R1";
         }
+        else{
+            return "accepte";
+        }
         return null;
     }
 }
