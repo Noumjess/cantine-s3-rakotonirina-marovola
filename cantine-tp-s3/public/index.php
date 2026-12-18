@@ -34,7 +34,8 @@ Flight::route('POST /reserver' , function(){
     $menutable = $pdo->query('SELECT code FROM menus')->fetchAll(\PDO::FETCH_COLUMN);
     
     // appeler la fonction pour la verification 
-    $erreur = valide::verifierR1($client , $couverts , $menu , $menutable);
+    $erreur = valide::verifierR1($client , $couverts , $menu , $menutable) 
+                ??valide::verifierR2($date_debut, $date_fin);
 
     // redirection 
     if ($erreur !== null) {
