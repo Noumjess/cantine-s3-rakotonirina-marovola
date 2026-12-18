@@ -13,4 +13,5 @@
 |2026-12-18 15:30|2eme commit "projet avec verification de r1 | fddbbb3| champ client vide(1) |
 |2026-12-18 15:32|3eme commit "projet avec verification de r1- client espace | cf0db9f | champ client vide (2) |
 |2026-12-18 15:37|4eme commit "client avec 41 lettres" | a7c32ab | champ client 41lettres (3) |
-|2026-12-18 15:43|5eme commit "couvert 0" | a7c32ab | couverts 0 (4) |
+|2026-12-18 15:43|5eme commit "couvert 0" | 6d2e640 | couverts 0 (4) |
+|2026-12-18 15:46|6eme commit "couvert trop" | 6d2e640 | couverts trop (5) |
