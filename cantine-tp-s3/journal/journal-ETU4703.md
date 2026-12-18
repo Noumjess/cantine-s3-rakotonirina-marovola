@@ -16,4 +16,5 @@
 |2026-12-18 15:43|5eme commit "couvert 0" | 6d2e640 | couverts 0 (4) |
 |2026-12-18 15:46|6eme commit "couvert trop" | 085511d  | couverts trop (5) |
 |2026-12-18 15:49|7eme commit "couvert abc" | 34bdccd | couverts abc (6) |
-|2026-12-18 15:50|8eme commit "couvert decimal" | 34bdccd | couverts decimal (7) |
+|2026-12-18 15:50|8eme commit "couvert decimal" | fbf6f1b | couverts decimal (7) |
+|2026-12-18 15:57|9eme commit "menu inconnu" | fbf6f1b | menu inconnu (8) |
