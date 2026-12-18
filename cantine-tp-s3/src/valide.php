@@ -43,6 +43,9 @@ final class valide
         if ($nbJours > 5) {
             return "R2 : la durée ne peut pas dépasser 5 jours.";
         }
+        else{
+            return "accepte";
+        }
 
         return null;
     }
